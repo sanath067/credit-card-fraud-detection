@@ -1,5 +1,7 @@
 # Credit Card Fraud Detection Web App
 
+**Live demo:** https://credit-card-fraud-detection-wkd8.onrender.com (the first visit may be slow while the app wakes up)
+
 ## Overview
 
 This project is a machine learning-based web application that predicts whether a credit card transaction is fraudulent or legitimate.
