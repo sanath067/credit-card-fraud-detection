@@ -17,6 +17,7 @@ def load_pickle(name):
 model = load_pickle("model.pkl")
 encoders = load_pickle("encoders.pkl")
 columns = load_pickle("columns.pkl")
+cutoff = load_pickle("cutoff.pkl")  # fraud score from which a transaction is reported as fraud
 
 # The values the model knows for each category
 OPTIONS = {col: [str(value) for value in encoder.classes_] for col, encoder in encoders.items()}
@@ -77,17 +78,17 @@ def predict():
     except InvalidInput as e:
         return show_form(request.form, str(e)), 400
 
-    prob = float(model.predict_proba(data)[0][1])
+    score = float(model.predict_proba(data)[0][1])
 
     stats["total"] += 1
-    if prob >= 0.5:
+    if score >= cutoff:
         stats["fraud"] += 1
         result = "🚨 Fraud Detected!"
     else:
         stats["safe"] += 1
         result = "✅ Safe Transaction"
 
-    return render_template("result.html", result=result, probability=round(prob * 100, 2))
+    return render_template("result.html", result=result, score=round(score * 100, 1), cutoff=round(cutoff * 100, 1))
 
 
 @app.route('/health')
